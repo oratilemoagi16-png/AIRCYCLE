@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --black: #f5f5f5;
+  --surface: #ffffff;
+  --surface-raised: #f0f0f0;
+  --border: #e8e8e8;
+  --border-visible: #cccccc;
+  --text-disabled: #999999;
+  --text-secondary: #666666;
+  --text-primary: #1a1a1a;
+  --text-display: #000000;
+  --accent: #d71921;
+  --accent-subtle: rgba(215, 25, 33, 0.1);
+  --success: #4a9e5c;
+  --warning: #d4a843;
+  --interactive: #007aff;
+}
+
+.dark {
+  --black: #000000;
+  --surface: #111111;
+  --surface-raised: #1a1a1a;
+  --border: #222222;
+  --border-visible: #333333;
+  --text-disabled: #666666;
+  --text-secondary: #999999;
+  --text-primary: #e8e8e8;
+  --text-display: #ffffff;
+  --accent: #d71921;
+  --accent-subtle: rgba(215, 25, 33, 0.15);
+  --success: #4a9e5c;
+  --warning: #d4a843;
+  --interactive: #5b9bf6;
+}
+
+@theme {
+  --color-nd-black: var(--black);
+  --color-nd-surface: var(--surface);
+  --color-nd-surface-raised: var(--surface-raised);
+  --color-nd-border: var(--border);
+  --color-nd-border-visible: var(--border-visible);
+  --color-nd-text-disabled: var(--text-disabled);
+  --color-nd-text-secondary: var(--text-secondary);
+  --color-nd-text-primary: var(--text-primary);
+  --color-nd-text-display: var(--text-display);
+  --color-nd-accent: var(--accent);
+  --color-nd-accent-subtle: var(--accent-subtle);
+  --color-nd-success: var(--success);
+  --color-nd-warning: var(--warning);
+  --color-nd-interactive: var(--interactive);
+
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-space-mono);
+  --font-display: var(--font-doto);
+
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 1.05;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: 36px;
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-heading: 24px;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.01em;
+  --text-subheading: 18px;
+  --text-subheading--line-height: 1.3;
+  --text-subheading--letter-spacing: 0;
+  --text-body: 16px;
+  --text-body--line-height: 1.5;
+  --text-body--letter-spacing: 0;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--letter-spacing: 0.01em;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.04em;
+  --text-label: 11px;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.08em;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--text-primary);
+}
+
+* {
+  border-color: var(--border);
+}
