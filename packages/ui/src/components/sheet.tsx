@@ -9,12 +9,22 @@ export const Sheet = Dialog.Root;
 export const SheetTrigger = Dialog.Trigger;
 export const SheetClose = Dialog.Close;
 
-export function SheetContent({ className, children, ...props }: Dialog.DialogContentProps) {
+type SheetSide = "left" | "right";
+
+export interface SheetContentProps extends Dialog.DialogContentProps {
+  side?: SheetSide;
+}
+
+export function SheetContent({ className, children, side = "right", ...props }: SheetContentProps) {
   return (
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-40 bg-black/60" />
       <Dialog.Content
-        className={cn("fixed right-0 top-0 z-50 h-full w-[min(20rem,85vw)] border-l border-border bg-surface p-6 shadow-xl", className)}
+        className={cn(
+          "fixed top-0 z-50 h-full w-[min(20rem,85vw)] border-border bg-surface p-6 shadow-xl",
+          side === "left" ? "left-0 border-r" : "right-0 border-l",
+          className
+        )}
         {...props}
       >
         {children}
