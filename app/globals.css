@@ -3,43 +3,48 @@
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  --black: #f5f5f5;
-  --surface: #ffffff;
-  --surface-raised: #f0f0f0;
-  --border: #e8e8e8;
-  --border-visible: #cccccc;
-  --text-disabled: #999999;
-  --text-secondary: #666666;
-  --text-primary: #1a1a1a;
-  --text-display: #000000;
-  --accent: #d71921;
-  --accent-subtle: rgba(215, 25, 33, 0.1);
-  --success: #4a9e5c;
-  --warning: #d4a843;
-  --interactive: #007aff;
-}
-
-.dark {
-  --black: #000000;
-  --surface: #111111;
-  --surface-raised: #1a1a1a;
-  --border: #222222;
-  --border-visible: #333333;
-  --text-disabled: #666666;
-  --text-secondary: #999999;
+  --black: #050505;
+  --surface: #0a0a0a;
+  --surface-raised: #111111;
+  --surface-overlay: #161616;
+  --border: #1f1f1f;
+  --border-visible: #2a2a2a;
+  --text-disabled: #555555;
+  --text-secondary: #888888;
   --text-primary: #e8e8e8;
   --text-display: #ffffff;
   --accent: #d71921;
-  --accent-subtle: rgba(215, 25, 33, 0.15);
+  --accent-subtle: rgba(215, 25, 33, 0.12);
   --success: #4a9e5c;
   --warning: #d4a843;
-  --interactive: #5b9bf6;
+  --interactive: #00c2ff;
+  --interactive-subtle: rgba(0, 194, 255, 0.12);
+}
+
+.dark {
+  --black: #050505;
+  --surface: #0a0a0a;
+  --surface-raised: #111111;
+  --surface-overlay: #161616;
+  --border: #1f1f1f;
+  --border-visible: #2a2a2a;
+  --text-disabled: #555555;
+  --text-secondary: #888888;
+  --text-primary: #e8e8e8;
+  --text-display: #ffffff;
+  --accent: #d71921;
+  --accent-subtle: rgba(215, 25, 33, 0.12);
+  --success: #4a9e5c;
+  --warning: #d4a843;
+  --interactive: #00c2ff;
+  --interactive-subtle: rgba(0, 194, 255, 0.12);
 }
 
 @theme {
   --color-nd-black: var(--black);
   --color-nd-surface: var(--surface);
   --color-nd-surface-raised: var(--surface-raised);
+  --color-nd-surface-overlay: var(--surface-overlay);
   --color-nd-border: var(--border);
   --color-nd-border-visible: var(--border-visible);
   --color-nd-text-disabled: var(--text-disabled);
@@ -51,6 +56,7 @@
   --color-nd-success: var(--success);
   --color-nd-warning: var(--warning);
   --color-nd-interactive: var(--interactive);
+  --color-nd-interactive-subtle: var(--interactive-subtle);
 
   --font-sans: var(--font-space-grotesk);
   --font-mono: var(--font-space-mono);
@@ -92,4 +98,45 @@ body {
 
 * {
   border-color: var(--border);
+}
+
+/* MapLibre dark theme overrides */
+.maplibregl-ctrl-group {
+  background-color: var(--surface-raised) !important;
+  border-color: var(--border-visible) !important;
+}
+
+.maplibregl-ctrl-group button {
+  color: var(--text-primary) !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: var(--surface-overlay) !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--text-secondary) !important;
+}
+
+.maplibregl-ctrl-attrib.maplibregl-compact {
+  background-color: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-visible);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
 }

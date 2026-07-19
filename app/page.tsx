@@ -1,74 +1,59 @@
-import { Sidebar } from "@/app/components/sidebar";
-import { Header } from "@/app/components/header";
-import { KpiCard, type KpiCardProps } from "@/app/components/kpi-card";
-import { SalesTrendChart } from "@/app/components/sales-trend-chart";
-import { RevenueBreakdownChart } from "@/app/components/revenue-breakdown-chart";
-import { TransactionsTable } from "@/app/components/transactions-table";
+"use client";
 
-const kpis: KpiCardProps[] = [
-  {
-    label: "Total Revenue",
-    value: "$20,320",
-    unit: "USD",
-    trend: "+0.94%",
-    trendUp: true,
-    segments: 7,
-    filled: 5,
-  },
-  {
-    label: "Total Orders",
-    value: "10,320",
-    unit: "Orders",
-    trend: "+2.15%",
-    trendUp: true,
-    segments: 7,
-    filled: 4,
-  },
-  {
-    label: "New Customers",
-    value: "4,305",
-    unit: "Users",
-    trend: "-0.40%",
-    trendUp: false,
-    segments: 7,
-    filled: 3,
-  },
-  {
-    label: "Conversion Rate",
-    value: "68.5",
-    unit: "%",
-    trend: "+1.20%",
-    trendUp: true,
-    segments: 10,
-    filled: 6,
-  },
-];
+import { useState } from "react";
+import { IconRail } from "@/app/components/icon-rail";
+import { CommandBar } from "@/app/components/command-bar";
+import { LiveMap } from "@/app/components/live-map";
+import { DroneDetailPanel } from "@/app/components/drone-detail-panel";
+import { BottomRibbon } from "@/app/components/bottom-ribbon";
 
-export default function Home() {
+import {
+  drones,
+  pilots,
+  missions,
+  alerts,
+  kpis,
+  statusCounts,
+  activityData,
+  weather,
+  suiteApps,
+} from "@/app/lib/data";
+import type { Drone } from "@/app/lib/types";
+
+export default function ControlCentrePage() {
+  const [selectedDrone, setSelectedDrone] = useState<Drone | null>(null);
+
   return (
-    <div className="flex min-h-screen bg-nd-black">
-      <Sidebar />
-      <main className="ml-72 flex-1 p-8">
-        <Header />
+    <div className="flex h-screen w-screen overflow-hidden bg-nd-black">
+      <IconRail active="control" />
 
-        <section className="mb-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {kpis.map((kpi) => (
-            <KpiCard key={kpi.label} {...kpi} />
-          ))}
-        </section>
+      <main className="flex flex-1 flex-col overflow-hidden">
+        <CommandBar kpis={kpis} suiteApps={suiteApps} alertsCount={alerts.length} />
 
-        <section className="mb-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <SalesTrendChart />
+        <div className="flex flex-1 min-h-0 gap-4 p-4">
+          <div className="flex flex-1 flex-col gap-4 min-w-0">
+            <LiveMap
+              drones={drones}
+              selectedDrone={selectedDrone}
+              onSelectDrone={setSelectedDrone}
+              className="flex-1 min-h-0"
+            />
+
           </div>
-          <div className="lg:col-span-1">
-            <RevenueBreakdownChart />
-          </div>
-        </section>
 
-        <section>
-          <TransactionsTable />
-        </section>
+          <aside className="hidden w-96 xl:block shrink-0">
+            <DroneDetailPanel drone={selectedDrone} />
+          </aside>
+        </div>
+
+        <BottomRibbon
+          missions={missions}
+          alerts={alerts}
+          pilots={pilots}
+          statusCounts={statusCounts}
+          activity={activityData}
+          weather={weather}
+        />
       </main>
     </div>
   );

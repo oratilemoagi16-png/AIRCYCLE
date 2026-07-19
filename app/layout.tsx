@@ -23,8 +23,8 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AIRCYCLE — Dashboard",
-  description: "Nothing-style sales dashboard",
+  title: "OpsDeck — Fleet Operations Command",
+  description: "Multi-tenant fleet management, mission control, and structured operations hub for drone services.",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${doto.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}
+      className={`${doto.variable} ${spaceGrotesk.variable} ${spaceMono.variable} dark`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
