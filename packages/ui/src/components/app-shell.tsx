@@ -3,7 +3,7 @@
 import { Menu } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sheet, SheetContent, SheetTrigger } from "./sheet";
+import { Sheet, SheetClose, SheetContent, SheetTrigger } from "./sheet";
 import { Button } from "./button";
 import { cn } from "../lib/utils";
 
@@ -22,7 +22,7 @@ function NavLinks({ mobile = false }: { mobile?: boolean }) {
     <nav className={cn(mobile ? "flex flex-col gap-2 pt-8" : "hidden items-center gap-1 lg:flex")} aria-label="Primary navigation">
       {sections.map(([label, href]) => {
         const active = pathname === href || (href === "/live-ops" && pathname === "/");
-        return (
+        const link = (
           <Link
             key={href}
             href={href}
@@ -34,6 +34,13 @@ function NavLinks({ mobile = false }: { mobile?: boolean }) {
           >
             {label}
           </Link>
+        );
+        return mobile ? (
+          <SheetClose key={href} asChild>
+            {link}
+          </SheetClose>
+        ) : (
+          link
         );
       })}
     </nav>
